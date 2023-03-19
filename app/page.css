@@ -47,4 +47,5 @@
 .slider {
   transition: width 0.5s ease-in-out;
   height: 3px;
+  background: white;
 }

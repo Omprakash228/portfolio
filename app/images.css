@@ -24,3 +24,14 @@
   background: url('./assets/right_arrow_disabled.svg');
   cursor: not-allowed !important;
 }
+
+.image {
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100%;
+  width: 100%;
+}
+
+.img-dev {
+  background: url('./assets/dev.png');
+}
