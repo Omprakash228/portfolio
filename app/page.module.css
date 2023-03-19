@@ -1,9 +1,0 @@
-.homeContainer {
-  width: 100%;
-  overflow: hidden;
-}
-
-.componentContainer {
-  white-space: nowrap;
-  transition: ease-in-out 1000ms;
-}

@@ -1,0 +1,26 @@
+.icon {
+  margin: 0 auto;
+  background-repeat: no-repeat;
+  background-size: contain;
+  cursor: grab;
+  height: 50px;
+  width: 50px;
+}
+
+.icon-left {
+  background: url('./assets/left_arrow.svg');
+}
+
+.icon-left-disabled {
+  background: url('./assets/left_arrow_disabled.svg');
+  cursor: not-allowed !important;
+}
+
+.icon-right {
+  background: url('./assets/right_arrow.svg');
+}
+
+.icon-right-disabled {
+  background: url('./assets/right_arrow_disabled.svg');
+  cursor: not-allowed !important;
+}
