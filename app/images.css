@@ -29,9 +29,10 @@
   background-size: cover;
   background-repeat: no-repeat;
   height: 100%;
-  width: 100%;
+  width: 200%;
+  opacity: 0.2;
 }
 
 .img-dev {
-  background: url('./assets/dev.png');
+  background: url('./assets/dev.jpg');
 }
