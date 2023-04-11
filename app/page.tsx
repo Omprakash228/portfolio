@@ -9,15 +9,15 @@ import Profile from './components/Profile';
 import DevHome from './components/DevHome';
 import ThreeDHome from './components/ThreeDHome';
 
-const inter = Inter({ weight: "500", subsets: ['latin'] })
+const inter = Inter({ weight: ['400', '900'], subsets: ['latin'] })
 
 export default function Home() { 
   const [index, setIndex] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
-  const scrollDelay = 1500;
+  const scrollDelay = 500;
   const compLength = 3;  
   let prevScroll = new Date().valueOf();
-  const imageOffset = [-70, -50, -30];
+  const imageOffset = [-65, -50, -35];
 
   function nextSlide() {
     setIndex((prevIndex) => prevIndex == compLength - 1 ? prevIndex : prevIndex + 1)
@@ -45,7 +45,7 @@ export default function Home() {
       <div className="homeContainer" onWheel={handleScroll}>
         <div className="componentContainer" style={{ transform: `translate3d(${-index * 100}%, 0, 0)` }}>
           <div className="component">
-            <div className="component-img image img-dev" style={{transform: `translateX(${imageOffset[index]}%)`}}></div>
+            <div className="component-img image img-profile" style={{transform: `translateX(${imageOffset[index]}%)`}}></div>
             <Profile></Profile>
           </div>
           <div className="component">
@@ -53,7 +53,7 @@ export default function Home() {
             <DevHome></DevHome>
           </div>
           <div className="component">
-            <div className="component-img image img-dev" style={{transform: `translateX(${imageOffset[index]}%)`}}></div>
+            <div className="component-img image img-3d" style={{transform: `translateX(${imageOffset[index]}%)`}}></div>
             <ThreeDHome></ThreeDHome>
           </div>
         </div>

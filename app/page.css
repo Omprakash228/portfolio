@@ -22,9 +22,6 @@
 .component-img {
   position: absolute;
   z-index: -1;
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
   left: 50%;
   transform: translateX(-50%);
   transition: .8s ease-in-out;

@@ -1,10 +1,19 @@
 .icon {
   margin: 0 auto;
-  background-repeat: no-repeat;
-  background-size: contain;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
   cursor: grab;
   height: 50px;
   width: 50px;
+}
+
+.icon-logo {
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  cursor: grab;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
 }
 
 .icon-left {
@@ -25,14 +34,51 @@
   cursor: not-allowed !important;
 }
 
+.icon-linkedin {
+  background: url('./assets/linkedin.svg');
+}
+
+.icon-github {
+  background: url('./assets/github.svg');
+}
+
+.icon-mail {
+  background: url('./assets/mail.svg');
+}
+
+.icon-download {
+  background: url('./assets/download.svg');
+}
+
 .image {
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
   height: 100%;
-  width: 200%;
-  opacity: 0.2;
+  width: 150%;
+  opacity: 0.5;
+}
+
+.img-profile {
+  background: url('./assets/profile.jpg');
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
 }
 
 .img-dev {
   background: url('./assets/dev.jpg');
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+}
+
+.img-3d {
+  background: url('./assets/3d.jpg');
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+}
+
+.img-projects-bg {
+  background: url('./assets/projects_bg.jpg');
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
 }
