@@ -9,7 +9,7 @@ import Profile from './components/Profile';
 import DevHome from './components/DevHome';
 import ThreeDHome from './components/ThreeDHome';
 
-const inter = Inter({ weight: ['400', '900'], subsets: ['latin'] })
+const inter = Inter({ weight: ['400', '600', '900'], subsets: ['latin'] })
 
 export default function Home() { 
   const [index, setIndex] = useState(0);
@@ -41,7 +41,7 @@ export default function Home() {
   }
 
   return (
-    <main className={`${inter.className} mainContainer`}>
+    <main className={`${inter.className}`}>
       <div className="homeContainer" onWheel={handleScroll}>
         <div className="componentContainer" style={{ transform: `translate3d(${-index * 100}%, 0, 0)` }}>
           <div className="component">

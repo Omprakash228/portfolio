@@ -1,0 +1,72 @@
+.t-wrapper{
+    width: 100%;
+    height: 100%;
+    background-size: cover!important;
+    background-position: center!important;
+    transition: ease-in 0.2s;
+}
+
+.grid-wrapper{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.p-tile {
+    position: relative;
+    max-width: 300px;
+    min-width: 300px;
+    height: 300px;
+    background: white;
+    border-radius: 5px;
+    margin: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+    border: 1px solid rgb(36, 36, 36);
+    cursor: pointer;
+}
+
+.p-tile:hover > .t-wrapper{
+    transform: scale(1.05);
+}
+
+.p-title{
+    width: 100%;
+    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    z-index: 1;
+    text-align: center;
+    line-height: 2;
+    font-size: 1rem;
+    bottom: 0;
+}
+
+.modal-container {
+    position: fixed;
+    backdrop-filter: blur(10px);
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: ease-in 0.3s;
+}
+
+.modal {
+    width: 90%;
+    height: 90%;
+    background-color: white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.close-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}

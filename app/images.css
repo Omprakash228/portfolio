@@ -3,51 +3,62 @@
   background-repeat: no-repeat !important;
   background-size: contain !important;
   cursor: grab;
-  height: 50px;
-  width: 50px;
+  height: 65px;
+  width: 65px;
 }
 
 .icon-logo {
   background-repeat: no-repeat !important;
   background-size: contain !important;
-  cursor: grab;
-  width: 20px;
-  height: 20px;
-  margin-right: 10px;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
 }
 
 .icon-left {
-  background: url('./assets/left_arrow.svg');
+  background: url('./assets/images/left_arrow.svg');
 }
 
 .icon-left-disabled {
-  background: url('./assets/left_arrow_disabled.svg');
+  background: url('./assets/images/left_arrow_disabled.svg');
   cursor: not-allowed !important;
 }
 
 .icon-right {
-  background: url('./assets/right_arrow.svg');
+  background: url('./assets/images/right_arrow.svg');
 }
 
 .icon-right-disabled {
-  background: url('./assets/right_arrow_disabled.svg');
+  background: url('./assets/images/right_arrow_disabled.svg');
   cursor: not-allowed !important;
 }
 
+.icon-home {
+  background: url('./assets/images/home.svg');
+}
+
 .icon-linkedin {
-  background: url('./assets/linkedin.svg');
+  background: url('./assets/images/linkedin.svg');
 }
 
 .icon-github {
-  background: url('./assets/github.svg');
+  background: url('./assets/images/github.svg');
 }
 
 .icon-mail {
-  background: url('./assets/mail.svg');
+  background: url('./assets/images/mail.svg');
 }
 
 .icon-download {
-  background: url('./assets/download.svg');
+  background: url('./assets/images/download.svg');
+}
+
+.icon-navigate {
+  background: url('./assets/images/navigate.svg');
+}
+
+.icon-close {
+  background: url('./assets/images/close.svg');
 }
 
 .image {
@@ -60,25 +71,117 @@
 }
 
 .img-profile {
-  background: url('./assets/profile.jpg');
+  background: url('./assets/images/profile.webp');
   filter: blur(5px);
   -webkit-filter: blur(5px);
 }
 
 .img-dev {
-  background: url('./assets/dev.jpg');
+  background: url('./assets/images/dev.webp');
   filter: blur(5px);
   -webkit-filter: blur(5px);
 }
 
 .img-3d {
-  background: url('./assets/3d.jpg');
+  background: url('./assets/images/3d.webp');
   filter: blur(5px);
   -webkit-filter: blur(5px);
 }
 
-.img-projects-bg {
-  background: url('./assets/projects_bg.jpg');
+.img-dev-bg {
+  background: url('./assets/images/dev_bg.webp');
   filter: blur(5px);
   -webkit-filter: blur(5px);
+}
+
+.thumbnail-chess-set {
+  background: url('./assets/thumbnails/chessSet.webp');
+}
+
+.thumbnail-air-craft {
+  background: url('./assets//thumbnails/aircraft.webp');
+}
+
+.thumbnail-captain-america {
+  background: url('./assets//thumbnails/captainAmerica.webp');
+}
+
+.thumbnail-clock {
+  background: url('./assets//thumbnails/clock.webp');
+}
+
+.thumbnail-coffin-dancers {
+  background: url('./assets//thumbnails/coffinDancers.webp');
+}
+
+.thumbnail-glass {
+  background: url('./assets//thumbnails/Glasses.webp');
+}
+
+.thumbnail-guitar {
+  background: url('./assets//thumbnails/guitar.webp');
+}
+
+.thumbnail-newton-cradle {
+  background: url('./assets//thumbnails/newtonCradle.webp');
+}
+
+.thumbnail-pen {
+  background: url('./assets//thumbnails/pen.webp');
+}
+
+.thumbnail-pendrive {
+  background: url('./assets//thumbnails/pendrive.webp');
+}
+
+.thumbnail-radio {
+  background: url('./assets//thumbnails/radio.webp');
+}
+
+.thumbnail-screw {
+  background: url('./assets//thumbnails/screw.webp');
+}
+
+.thumbnail-smiley {
+  background: url('./assets//thumbnails/smiley.webp');
+}
+
+.thumbnail-walle {
+  background: url('./assets//thumbnails/walle.webp');
+}
+
+.thumbnail-watch {
+  background: url('./assets//thumbnails/watch.webp');
+}
+
+.thumbnail-wind-mill {
+  background: url('./assets//thumbnails/windmill.webp');
+}
+
+.thumbnail-music {
+  background: url('./assets/thumbnails/music.webp');
+}
+
+.thumbnail-cv {
+  background: url('./assets/thumbnails/cv.webp');
+}
+
+.thumbnail-ml {
+  background: url('./assets/thumbnails/ml.webp');
+}
+
+.thumbnail-ui {
+  background: url('./assets/thumbnails/ui.webp');
+}
+
+.thumbnail-library {
+  background: url('./assets/thumbnails/library.webp');
+}
+
+.thumbnail-web {
+  background: url('./assets/thumbnails/web.webp');
+}
+
+.thumbnail-game {
+  background: url('./assets/thumbnails/game.webp');
 }

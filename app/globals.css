@@ -9,13 +9,54 @@ body {
   max-width: 100vw;
   overflow-x: hidden;
   font-size: 16px;
+  width: 100%;
+  height: 100vh;
 }
 
 body {
-  color: white;
-  background: black;
+  color: #F7F2F3;
+  background: #0E0606;
+}
+
+a {
+  text-underline-offset: 2px;
 }
 
 .projects-container {
-  
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.projects-bg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: -1;
+  background-size: cover;
+  opacity: 0.5;
+}
+
+.header {
+  width: 100%;
+  height: 200px;
+  font-weight: 900;
+  font-size: 3.5rem;
+  text-align: center;
+  position: relative;
+  box-shadow: 1px 1px solid ;
+}
+
+.page-title {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home {
+  position: absolute;
+  left: 20px;
+  top: 20px;
 }
