@@ -21,7 +21,7 @@ export default function Profile() {
                         <div className="icon-logo icon-github"></div>
                     </a>
                     <div className="text-img-container contact-icon">
-                        <div className="icon-logo icon-download"></div>
+                        <a download href="./Resume-OmprakashNarayanan.pdf" className="icon-logo icon-download"></a>
                         <a download href="./Resume-OmprakashNarayanan.pdf" className="text">Resume</a>
                     </div>
                     <div className="text-img-container contact-icon">
