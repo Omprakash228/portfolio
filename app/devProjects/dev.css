@@ -111,3 +111,23 @@
   transition: ease-in 0.2s;
   opacity: 0.3;
 }
+
+@media screen and (max-width: 1300px) { 
+  .category-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media screen and (max-width: 850px) { 
+  .category {
+    width: 100%;
+  }
+  .line {
+    width: 20%;
+  }
+  .category-title {
+    width: 60%;
+    font-size: 1.2rem;
+  }
+}
+

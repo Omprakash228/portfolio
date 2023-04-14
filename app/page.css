@@ -29,9 +29,10 @@
 
 .buttonContainer {
   position: absolute;
-  bottom: 50px;
+  bottom: 40px;
   width: 100%;
   display: flex;
+  transition: all ease-in 0.2s;
 }
 
 .align-left {
@@ -62,4 +63,10 @@
   transition: width 0.5s ease-in-out;
   height: 3px;
   background: white;
+}
+
+@media screen and (max-width: 770px) {
+    .buttonContainer {
+      bottom: 25px;
+    }
 }

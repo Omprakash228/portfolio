@@ -1,117 +1,182 @@
-#profile-container, #dev-container, #three-container {
-    width: 100%;
-    height: 100%;
-    display: flex;
+#profile-container,
+#dev-container,
+#three-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
 }
 
 .image-container {
-    width: 40%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  width: 40%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .profile-image {
-    background: url('../assets/images/photo.webp');
-    width: 40%;
-    height: 40%;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 5px;
-    overflow: hidden;
-    box-shadow: 1px 1px 8px rgba(33, 33, 33);
+  background: url("../assets/images/photo.webp");
+  width: 40%;
+  height: 40%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 1px 1px 8px rgba(33, 33, 33);
 }
 
 .dev-image {
-    background: url('../assets/images/Tech.webp');
-    width: 70%;
-    height: 70%;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    border-radius: 5px;
+  background: url("../assets/images/Tech.webp");
+  width: 70%;
+  height: 70%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  border-radius: 5px;
 }
 
 .three-image {
-    background: url('../assets/images/3d-thumbnail.webp');
-    width: 75%;
-    height: 75%;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    overflow: hidden;
-    border-radius: 5px;
+  background: url("../assets/images/3d-thumbnail.webp");
+  width: 75%;
+  height: 75%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  overflow: hidden;
+  border-radius: 5px;
 }
 
 .home-card {
-    width: 60%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 5%;
+  width: 60%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5%;
 }
 
 .card-title {
-    font-weight: 900;
-    font-size: 3.5rem;
-    text-align: center;
-    margin-bottom: 10px;
+  font-weight: 900;
+  font-size: 3.5rem;
+  text-align: center;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
 }
 
 .card-content {
-    width: 100%;
-    font-size: 1.2rem;
-    text-align: justify;
-    white-space: pre-wrap;
-    margin-bottom: 10px;
+  width: 100%;
+  font-size: 1.2rem;
+  text-align: justify;
+  white-space: pre-wrap;
+  margin-bottom: 10px;
 }
 
 p {
-    margin-bottom: 8px;
-}
-
-.contact-icons {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  margin-bottom: 8px;
 }
 
 .icon-wrapper {
-    display: flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .contact-icon {
-    margin-right: 10px;
+  margin-right: 10px;
 }
 
 .text-img-container {
-    display: flex;
-    font-size: 0.9rem;
-    margin-right: 10px;
+  display: flex;
+  font-size: 0.9rem;
+  margin-right: 10px;
 }
 
-.text-img-container>.icon-logo {
-    margin-right: 2px!important;
+.text-img-container > .icon-logo {
+  margin-right: 2px !important;
 }
 
 .text {
-    line-height: 2;
-    color: #F7F2F3 !important;
+  line-height: 2;
+  color: #f7f2f3 !important;
 }
 
 .route-link {
-    width: 100%;
-    text-align: center;
-    text-decoration: underline;
-    cursor: pointer;
-    font-size: 1rem;
-    color: #F7F2F3 !important;
+  width: 100%;
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #f7f2f3 !important;
 }
 
-.contact-row > a{
-    color: #F7F2F3 !important;
-    font-size: 0.6rem;
+.contact-row > a {
+  color: #f7f2f3 !important;
+  font-size: 0.6rem;
+}
+
+@media screen and (max-width: 1300px) {
+  .home-card {
+    width: 50% !important;
+  }
+  .image-container {
+    width: 50% !important;
+  }
+  .profile-image {
+    width: 60% !important;
+  }
+  .card-title {
+    font-size: 2.5rem !important;
+  }
+  .card-content {
+    font-size: 1rem !important;
+  }
+  .text-img-container {
+    font-size: 0.8rem !important;
+  }
+}
+
+@media screen and (max-width: 769px) {
+  #profile-container,
+  #dev-container,
+  #three-container {
+    flex-direction: column-reverse;
+  }
+
+  .home-card {
+    width: 100% !important;
+    height: 60%;
+    padding: 2% 5%;
+    justify-content: unset;
+  }
+  .image-container {
+    width: 100% !important;
+    height: 40% !important;
+  }
+  .profile-image {
+    width: 40% !important;
+    height: 70% !important;
+  }
+
+  .card-title {
+    font-size: 2rem !important;
+  }
+  .card-content {
+    font-size: 0.9rem !important;
+  }
+  .text-img-container {
+    font-size: 0.7rem !important;
+  }
+}
+
+@media screen and (max-width: 580px) {
+  .profile-image {
+    width: 50% !important;
+  }
+  .card-title {
+    font-size: 1.5rem !important;
+  }
+  .card-content {
+    font-size: 0.8rem !important;
+  }
 }

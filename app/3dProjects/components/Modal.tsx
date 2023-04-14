@@ -1,6 +1,8 @@
 import { OrbitControls, Environment, useGLTF } from "@react-three/drei";
-import { Canvas, useThree } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber';
+import { Suspense } from 'react';
 import * as THREE from 'three';
+import Placeholder from "./Placeholder";
 
 export default function Modal({filePath}) {
     const model = useGLTF(filePath);
@@ -13,7 +15,7 @@ export default function Modal({filePath}) {
 
     return (
         <div className="modal">
-            <Canvas shadows style={{background: 'orange'}} gl= {{toneMapping: THREE.ReinhardToneMapping}} camera={{
+            <Canvas shadows style={{background: 'black'}} gl= {{toneMapping: THREE.ReinhardToneMapping}} camera={{
                 fov: 45,
                 near: 0.1,
                 far: 200,
@@ -23,11 +25,13 @@ export default function Modal({filePath}) {
                 <Environment files="./Sky.hdr" background />
                 <OrbitControls makeDefault />
 
-                <pointLight castShadow position={[-2, 2, 3]} intensity={0.6} color="#FAC9C3" shadow-normalBias={0.04} />
-                <pointLight castShadow position={[2, 2, 3]} intensity={0.6} color="#73D2DE" shadow-normalBias={0.04} />
-                {/* <ambientLight intensity={0.8} /> */}
+                <pointLight castShadow position={[-2, 2, 3]} intensity={0.5} color="#FAC9C3" shadow-normalBias={0.04} />
+                <ambientLight intensity={0.2} />
 
-                <primitive object={model.scene} scale={3}/>
+                <Suspense fallback={ <Placeholder position-y={ 0.5 } scale={ [ 2, 3, 2 ]}/> }>
+                    <primitive object={model.scene} scale={3}/>
+                </Suspense>
+                
             </Canvas>
         </div>
     );

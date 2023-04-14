@@ -185,3 +185,21 @@
 .thumbnail-game {
   background: url('./assets/thumbnails/game.webp');
 }
+
+@media screen and (max-width: 1024px) and (min-width: 770px){
+  .icon-logo {
+    width: 25px!important;
+    height: 25px!important;
+  }
+}
+
+@media screen and (max-width: 769px) {
+  .icon-logo {
+    width: 25px!important;
+    height: 25px!important;
+  }
+  .icon {
+    width: 35px!important;
+    height: 35px!important;
+  }
+}

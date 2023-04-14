@@ -10,22 +10,20 @@ export default function Profile() {
 
                     <p>If you're looking for a skilled web developer with a passion for innovation, please feel free to contact me if you have any opportunities for me or would like to discuss a project. I'd love to hear from you!</p>
                 </div>
-                <div className="contact-icons">
-                    <div className="icon-wrapper">
-                        <a href="https://www.linkedin.com/in/omprakash-narayanan-lakshmanan-926ab01aa" target="_blank" rel="noopener noreferrer" className="contact-icon">
-                            <div className="icon-logo icon-linkedin"></div>
-                        </a>
-                        <a href="https://github.com/Omprakash228" target="_blank" rel="noopener noreferrer" className="contact-icon">
-                            <div className="icon-logo icon-github"></div>
-                        </a>
-                        <div className="text-img-container contact-icon"> 
-                            <div className="icon-logo icon-download"></div>
-                            <a download href="./Resume-OmprakashNarayanan.pdf" className="text">Resume</a>
-                        </div>
-                        <div className="text-img-container contact-icon">
-                            <div className="icon-logo icon-mail"></div>
-                            <div className="text">&nbsp;omprakashnarayanan302@gmail.com</div>
-                        </div>
+                <div className="icon-wrapper">
+                    <a href="https://www.linkedin.com/in/omprakash-narayanan-lakshmanan-926ab01aa" target="_blank" rel="noopener noreferrer" className="contact-icon">
+                        <div className="icon-logo icon-linkedin"></div>
+                    </a>
+                    <a href="https://github.com/Omprakash228" target="_blank" rel="noopener noreferrer" className="contact-icon">
+                        <div className="icon-logo icon-github"></div>
+                    </a>
+                    <div className="text-img-container contact-icon">
+                        <div className="icon-logo icon-download"></div>
+                        <a download href="./Resume-OmprakashNarayanan.pdf" className="text">Resume</a>
+                    </div>
+                    <div className="text-img-container contact-icon">
+                        <div className="icon-logo icon-mail"></div>
+                        <div className="text">&nbsp;omprakashnarayanan302@gmail.com</div>
                     </div>
                 </div>
             </div>
@@ -33,5 +31,5 @@ export default function Profile() {
                 <div className="profile-image"></div>
             </div>
         </div>
-        );
+    );
 }

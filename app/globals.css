@@ -18,6 +18,10 @@ body {
   background: #0E0606;
 }
 
+* {
+  transition: all ease-in 0.2s;
+}
+
 a {
   text-underline-offset: 2px;
 }
@@ -59,4 +63,11 @@ a {
   position: absolute;
   left: 20px;
   top: 20px;
+}
+
+@media screen and (max-width: 1300px) { 
+  .header {
+    font-size: 2.5rem;
+  }
+
 }
