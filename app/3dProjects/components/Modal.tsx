@@ -2,7 +2,7 @@ import { OrbitControls, Environment, useGLTF } from "@react-three/drei";
 import { Canvas, useThree } from '@react-three/fiber';
 import { Suspense } from 'react';
 import * as THREE from 'three';
-import Placeholder from "./Placeholder";
+// import Placeholder from "./Placeholder";
 
 export default function Modal({filePath}) {
     const model = useGLTF(filePath);
@@ -28,9 +28,7 @@ export default function Modal({filePath}) {
                 <pointLight castShadow position={[-2, 2, 3]} intensity={0.5} color="#FAC9C3" shadow-normalBias={0.04} />
                 <ambientLight intensity={0.2} />
 
-                <Suspense fallback={ <Placeholder position-y={ 0.5 } scale={ [ 2, 3, 2 ]}/> }>
-                    <primitive object={model.scene} scale={3}/>
-                </Suspense>
+                <primitive object={model.scene} scale={3}/>
                 
             </Canvas>
         </div>
