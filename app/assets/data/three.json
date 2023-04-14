@@ -5,10 +5,6 @@
             "thumbnail": "chess-set",
             "model": "/ChessSet.glb"
         }, {
-            "title": "Wall-E and Eva",
-            "thumbnail": "walle",
-            "model": "/WallE.glb"
-        }, {
             "title": "Aircraft",
             "thumbnail": "air-craft",
             "model": "/Aircraft.glb"
@@ -23,15 +19,15 @@
         }, {
             "title": "Coffin Dancers",
             "thumbnail": "coffin-dancers",
-            "model": ""
+            "model": "/CoffinDancers.glb"
         }, {
             "title": "Glasses",
             "thumbnail": "glass",
-            "model": ""
+            "model": "/Glass.glb"
         }, {
             "title": "Guitar",
             "thumbnail": "guitar",
-            "model": ""
+            "model": "/Guitar.glb"
         }, {
             "title": "Newton's Cradle",
             "thumbnail": "newton-cradle",
@@ -39,31 +35,27 @@
         }, {
             "title": "Pen",
             "thumbnail": "pen",
-            "model": ""
+            "model": "/Pen.glb"
         }, {
             "title": "Pendrive",
             "thumbnail": "pendrive",
-            "model": ""
+            "model": "/Pendrive.glb"
         }, {
             "title": "Radio",
             "thumbnail": "radio",
-            "model": ""
-        }, {
-            "title": "Screw",
-            "thumbnail": "screw",
-            "model": ""
+            "model": "/Radio.glb"
         }, {
             "title": "Smiley",
             "thumbnail": "smiley",
-            "model": ""
+            "model": "/Smiley.glb"
         }, {
             "title": "Watch",
             "thumbnail": "watch",
-            "model": ""
+            "model": "/Watch.glb"
         }, {
             "title": "Windmill",
             "thumbnail": "wind-mill",
-            "model": ""
+            "model": "/Windmill.glb"
         }
     ]
 }
