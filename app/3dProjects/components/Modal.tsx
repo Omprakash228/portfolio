@@ -4,8 +4,8 @@ import { Suspense } from 'react';
 import * as THREE from 'three';
 // import Placeholder from "./Placeholder";
 
-export default function Modal({filePath}) {
-    const model = useGLTF(filePath);
+export default function Modal({filePath}: any) {
+    const model : any = useGLTF(filePath);
     model.scene.traverse(function (node: any) {
         node.castShadow = true;
         node.receiveShadow = true;
