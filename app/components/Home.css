@@ -145,13 +145,13 @@ p {
 
   .home-card {
     width: 100% !important;
-    height: 60%;
+    height: 70%;
     padding: 2% 5%;
     justify-content: unset;
   }
   .image-container {
     width: 100% !important;
-    height: 40% !important;
+    height: 30% !important;
   }
   .profile-image {
     width: 40% !important;

@@ -3,7 +3,7 @@ import './Home.css';
 export default function Profile() {
     const description1 = "I'm a Computer Science graduate student in Purdue University, Fort Wayne, with a passion for web development. With over 4 years of experience under my belt, I've had the opportunity to work with a variety of technologies, including AngularJS, React.js, .NET Core, and PostgreSQL. In my free time, I love to experiment with new tools and frameworks, and I've built hobby projects using p5.js, three.js, firebase, python, Blender, and WebGL.";
 
-    const description2 = "If you're looking for a skilled web developer with a passion for innovation, please feel free to contact me if you have any opportunities for me or would like to discuss a project. I'd love to hear from you!";
+    const description2 = "Please feel free to contact me if you have any opportunities for me or would like to discuss a project. I'd love to hear from you!";
 
     return (
         <div id="profile-container">
