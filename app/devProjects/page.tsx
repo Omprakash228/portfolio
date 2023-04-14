@@ -27,7 +27,7 @@ export default function Dev() {
                             <hr className="line"></hr>
                         </div>
                         <div className="list-wrapper">
-                            {project.list.map((p, pid) => <div key={pid} className="tile">
+                            {project.list.map((p: any, pid) => <div key={pid} className="tile">
                                 <div className={`thumbnail thumbnail-${p.thumbnail}`}></div>
                                 <div className="tile-contents">
                                     <div className="title">{p.title}</div>
