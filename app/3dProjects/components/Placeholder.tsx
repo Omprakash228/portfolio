@@ -6,7 +6,7 @@ const material = new THREE.MeshMatcapMaterial()
 export default function Placeholder() {
     return <>
         <Center>
-            <Text3D material={material} font="./helvetiker_regular.typeface.json" scale={0.7}>
+            <Text3D material={material} font="./helvetiker_regular.typeface.json" scale={0.2}>
                 Loading...
             </Text3D>
         </Center>
