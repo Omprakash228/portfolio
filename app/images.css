@@ -186,6 +186,14 @@
   background: url('./assets/thumbnails/game.webp');
 }
 
+.thumbnail-farm-wind-mill {
+  background: url('./assets/thumbnails/farm-wind-mill.webp');
+}
+
+.thumbnail-mjolnir {
+  background: url('./assets/thumbnails/mjolnir.webp');
+}
+
 @media screen and (max-width: 1024px) and (min-width: 770px){
   .icon-logo {
     width: 25px!important;

@@ -11,12 +11,12 @@ const inter = Inter({ weight: ['400', '600', '900'], subsets: ['latin'] })
 
 export default function Dev() {
     const projects = data.projects;
-    const [ model, setModel ] = useState('');
+    const [ model, setModel ] = useState({});
     const [ modalVisibility, setModalVisibility ] = useState(false);
 
     const showModal = (project: any) => {
         setModalVisibility(true);
-        setModel(project.model);
+        setModel(project);
     }
 
     const hideModal = () => {
@@ -30,7 +30,7 @@ export default function Dev() {
                 modalVisibility ? 
                 <div className="modal-container">
                     <div className="close-icon icon-logo icon-close" onClick={() => hideModal()}></div>
-                    <Modal filePath={model} />
+                    <Modal project={model} />
                 </div>  
                 : null
             }
@@ -40,7 +40,7 @@ export default function Dev() {
                 <div className="page-title">3D PROJECTS</div>
             </div>
             <div className="grid-wrapper">
-                {projects.map((project, id) => 
+                {projects.map((project: any, id) => 
                     <div key={id} className="p-tile" onClick={() => showModal(project)}>
                         <div className={`t-wrapper thumbnail-${project.thumbnail}`}></div>
                         <div className="p-title">{project.title}</div>

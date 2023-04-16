@@ -1,61 +1,107 @@
 {
     "projects": [
         {
+            "title": "Farm Windmill",
+            "thumbnail": "farm-wind-mill",
+            "model": "/FarmWindmill.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "1.5"
+        }, {
             "title": "Chess Set",
             "thumbnail": "chess-set",
-            "model": "/ChessSet.glb"
-        }, {
-            "title": "Aircraft",
-            "thumbnail": "air-craft",
-            "model": "/Aircraft.glb"
-        }, {
-            "title": "Captain America - Lego",
-            "thumbnail": "captain-america",
-            "model": "/LegoCA.glb"
-        }, {
-            "title": "Clock",
-            "thumbnail": "clock",
-            "model": "/Clock.glb"
-        }, {
-            "title": "Coffin Dancers",
-            "thumbnail": "coffin-dancers",
-            "model": "/CoffinDancers.glb"
-        }, {
-            "title": "Glasses",
-            "thumbnail": "glass",
-            "model": "/Glass.glb"
-        }, {
-            "title": "Guitar",
-            "thumbnail": "guitar",
-            "model": "/Guitar.glb"
-        }, {
-            "title": "Newton's Cradle",
-            "thumbnail": "newton-cradle",
-            "model": "/NewtonCradle.glb"
-        }, {
-            "title": "Pen",
-            "thumbnail": "pen",
-            "model": "/Pen.glb"
-        }, {
-            "title": "Pendrive",
-            "thumbnail": "pendrive",
-            "model": "/Pendrive.glb"
+            "model": "/ChessSet.glb",
+            "hdr": "./Indoor.hdr",
+            "scale": "3"
         }, {
             "title": "Radio",
             "thumbnail": "radio",
-            "model": "/Radio.glb"
+            "model": "/Radio.glb",
+            "hdr": "./Indoor.hdr",
+            "scale": "1"
+        }, {
+            "title": "Mjolnir",
+            "thumbnail": "mjolnir",
+            "model": "/Mjolnir.glb",
+            "hdr": "./Indoor.hdr",
+            "scale": "1"
+        },{
+            "title": "Aircraft",
+            "thumbnail": "air-craft",
+            "model": "/Aircraft.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "4"
+        }, {    
+            "title": "Wall-E",
+            "thumbnail": "walle",
+            "model": "/WallE.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "3"
+        }, {
+            "title": "Captain America - Lego",
+            "thumbnail": "captain-america",
+            "model": "/LegoCA.glb",
+            "hdr": "./Indoor.hdr",
+            "scale": "3"
+        }, {
+            "title": "Clock",
+            "thumbnail": "clock",
+            "model": "/Clock.glb",
+            "hdr": "./Indoor.hdr",
+            "scale": "3"
+        }, {
+            "title": "Coffin Dancers",
+            "thumbnail": "coffin-dancers",
+            "model": "/CoffinDancers.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "0.5"
+        },  {
+            "title": "Pen",
+            "thumbnail": "pen",
+            "model": "/Pen.glb",
+            "hdr": "./Indoor.hdr",
+            "scale": "1"
+        }, {
+            "title": "Guitar",
+            "thumbnail": "guitar",
+            "model": "/Guitar.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "0.7"
+        }, {
+            "title": "Newton's Cradle",
+            "thumbnail": "newton-cradle",
+            "model": "/NewtonCradle.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "0.4"
+        }, {
+            "title": "Pendrive",
+            "thumbnail": "pendrive",
+            "model": "/Pendrive.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "8"
         }, {
             "title": "Smiley",
             "thumbnail": "smiley",
-            "model": "/Smiley.glb"
+            "model": "/Smiley.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "0.3"
         }, {
             "title": "Watch",
             "thumbnail": "watch",
-            "model": "/Watch.glb"
+            "model": "/Watch.glb",
+            "hdr": "./Indoor.hdr",
+            "scale": "0.7"
         }, {
             "title": "Windmill",
             "thumbnail": "wind-mill",
-            "model": "/Windmill.glb"
+            "model": "/Windmill.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "0.2"
+        }, {
+            "title": "Glasses",
+            "thumbnail": "glass",
+            "model": "/Glass.glb",
+            "hdr": "./Sky.hdr",
+            "scale": "1"
         }
     ]
 }
