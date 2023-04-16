@@ -22,7 +22,7 @@
             "title": "Mjolnir",
             "thumbnail": "mjolnir",
             "model": "/Mjolnir.glb",
-            "hdr": "./Indoor.hdr",
+            "hdr": "./Sky.hdr",
             "scale": "1"
         },{
             "title": "Aircraft",

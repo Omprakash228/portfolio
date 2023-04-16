@@ -9,7 +9,7 @@ import Model from './Model';
 export default function Modal({project}: any) {
     return (
         <div className="modal">
-            <Canvas shadows gl= {{toneMapping: THREE.ACESFilmicToneMapping}} camera={{
+            <Canvas shadows={{enabled: true, type: THREE.PCFShadowMap}} gl={{toneMapping: THREE.ACESFilmicToneMapping}} camera={{
                 fov: 45,
                 near: 0.1,
                 far: 200,
@@ -19,8 +19,8 @@ export default function Modal({project}: any) {
                 <Environment files={project.hdr} background blur={0.3} />
                 <OrbitControls makeDefault />
 
-                <pointLight castShadow position={[-3, 2, 3]} intensity={1} color="#E4E9B2" shadow-normalBias={0.04} />
-                <pointLight castShadow position={[3, 2, -3]} intensity={1} color="#4BB3FD" shadow-normalBias={0.04} />
+                <pointLight castShadow position={[-3, 2, 3]} intensity={1} color="#E4E9B2" shadow-normalBias={0.04} shadow-mapSize-height={1024} shadow-mapSize-width={1024} shadow-radius={10} />
+                <pointLight castShadow position={[3, 2, -3]} intensity={1} color="#4BB3FD" shadow-normalBias={0.04} shadow-mapSize-height={1024} shadow-mapSize-width={1024} shadow-radius={10} />
                 <ambientLight intensity={0.3} />
 
                 <Suspense fallback={<Placeholder/>}>
