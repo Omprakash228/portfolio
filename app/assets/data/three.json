@@ -13,7 +13,7 @@
             "hdr": "./Indoor.hdr",
             "scale": "3"
         }, {
-            "title": "Radio",
+            "title": "Music Player",
             "thumbnail": "radio",
             "model": "/Radio.glb",
             "hdr": "./Indoor.hdr",
