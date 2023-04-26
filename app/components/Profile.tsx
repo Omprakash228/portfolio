@@ -21,14 +21,13 @@ export default function Profile() {
                         <div className="icon-logo icon-github"></div>
                     </a>
                     <div className="text-img-container contact-icon">
-                        <a download href="./Resume-OmprakashNarayanan.pdf" className="icon-logo icon-download"></a>
-                        <a download href="./Resume-OmprakashNarayanan.pdf" className="text">Resume</a>
-                    </div>
-                    <div className="text-img-container contact-icon">
                         <div className="icon-logo icon-mail"></div>
                         <div className="text">omprakashnarayanan302@gmail.com</div>
                     </div>
                 </div>
+                <button className="action-button">
+                    <a download href="./Resume-OmprakashNarayanan.pdf" className="text">Download Resume</a>
+                </button>
             </div>
             <div className="image-container">
                 <div className="profile-image"></div>
