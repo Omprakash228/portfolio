@@ -1,15 +1,12 @@
 'use client'
 
 import { useState, useEffect } from 'react';
-import { Inter } from 'next/font/google';
 
 import './page.css';
 import './images.css';
 import Profile from './components/Profile';
 import DevHome from './components/DevHome';
 import ThreeDHome from './components/ThreeDHome';
-
-const inter = Inter({ weight: ['400', '600', '900'], subsets: ['latin'] })
 
 export default function Home() {
   const [index, setIndex] = useState(0);
@@ -41,7 +38,7 @@ export default function Home() {
   }
 
   return (
-    <main className={`${inter.className}`}>
+    <main>
       <div className="homeContainer" onWheel={handleScroll}>
         <div className="componentContainer" style={{ transform: `translate3d(${-index * 100}%, 0, 0)` }}>
           <div className="component">
