@@ -97,17 +97,18 @@ p {
   cursor: pointer;
 }
 
-.action-button:hover {
-  transform: scale(1.02);
+.action-button:hover > a{
+  transform: scale(1.01);
 }
 
 .action-button > a {
-  display: block;
-  width: 100%;
-  height: 100%;
-  line-height: 3;
   text-decoration: none;
   color: #f7f2f3 !important;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .text-img-container {
