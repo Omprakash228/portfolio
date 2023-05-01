@@ -26,7 +26,7 @@ export default function Profile() {
                     </div>
                 </div>
                 <button className="action-button">
-                    <a download href="./Resume-OmprakashNarayanan.pdf" className="text">Download Resume</a>
+                    <a download href="./Resume-OmprakashNarayanan.pdf">Download Resume</a>
                 </button>
             </div>
             <div className="image-container">
