@@ -1,6 +1,13 @@
 {
     "projects": [
         {
+            "title": "Robot",
+            "thumbnail": "robot",
+            "model": "/Robot.glb",
+            "hdr": "./Indoor.hdr",
+            "scale": "1"
+        },
+        {
             "title": "Farm Windmill",
             "thumbnail": "farm-wind-mill",
             "model": "/FarmWindmill.glb",

@@ -194,6 +194,10 @@
   background: url('./assets/thumbnails/mjolnir.webp');
 }
 
+.thumbnail-robot {
+  background: url('./assets/thumbnails/robot.webp');
+}
+
 @media screen and (max-width: 1024px) and (min-width: 770px){
   .icon-logo {
     width: 25px!important;
