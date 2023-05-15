@@ -15,8 +15,6 @@ export default function Model({ project }: any) {
             const action = mixer.clipAction(clip);
             action.play();
         });
-
-        
     }
 
     useFrame((state, delta) => {
