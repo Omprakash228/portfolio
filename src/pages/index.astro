@@ -141,7 +141,8 @@ const latest = (await getPosts()).slice(0, 3);
   .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
   .email { white-space: nowrap; }
   @media (max-width: 420px) {
-    .actions .btn { font-size: 13px; padding: 12px 14px; gap: 6px; }
+    .actions .btn { font-size: clamp(11px, 3.3vw, 13px); padding: 12px 14px; gap: 6px; }
+    .actions .btn-cream { width: 100%; justify-content: center; }
   }
   .social { display: flex; gap: 24px; font-size: 14px; }
   .social a { text-underline-offset: 4px; }
