@@ -56,22 +56,22 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .tag { align-self: flex-start; }
   h1 { margin: 0; font-size: clamp(32px, 6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
   .meta { font-size: 14px; color: var(--muted); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .draft { color: #b45309; }
+  .draft { color: var(--warn); }
 
-  .prose { font-size: 18px; line-height: 1.75; color: #2a2a27; }
+  .prose { font-size: 18px; line-height: 1.75; color: var(--prose); }
   .prose :global(h2) { font-size: 24px; font-weight: 600; margin: 40px 0 8px; color: var(--ink); }
   .prose :global(h3) { font-size: 20px; font-weight: 600; margin: 32px 0 8px; color: var(--ink); }
   .prose :global(p) { margin: 0 0 20px; }
-  .prose :global(a) { color: var(--mat); text-underline-offset: 3px; }
+  .prose :global(a) { color: var(--accent-text); text-underline-offset: 3px; }
   .prose :global(ul), .prose :global(ol) { padding-left: 24px; margin: 0 0 20px; }
   .prose :global(blockquote) { margin: 0 0 20px; padding-left: 18px; border-left: 3px solid var(--mat); color: var(--muted); }
   .prose :global(img) { border-radius: 12px; margin: 8px 0 20px; }
   .prose :global(:not(pre) > code) {
-    font-family: var(--mono); font-size: 0.85em; background: #efeee8; padding: 2px 6px; border-radius: 5px;
+    font-family: var(--mono); font-size: 0.85em; background: var(--code-inline); padding: 2px 6px; border-radius: 5px;
   }
   .prose :global(pre) {
     font-family: var(--mono); font-size: 14px; line-height: 1.65; padding: 20px 22px; border-radius: 12px;
-    overflow-x: auto; margin: 0 0 24px; background: #141414 !important;
+    overflow-x: auto; margin: 0 0 24px; background: #141414 !important; border: 1px solid var(--line);
   }
 
   .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 16px; padding-top: 28px; border-top: 1px solid var(--line); }

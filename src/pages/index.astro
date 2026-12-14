@@ -152,7 +152,7 @@ const latest = (await getPosts()).slice(0, 3);
     border: 1px solid rgba(243, 241, 231, 0.4); background: var(--mat-deep);
   }
   .pill {
-    display: flex; align-items: center; gap: 8px; background: #fff; color: var(--ink);
+    display: flex; align-items: center; gap: 8px; background: #fff; color: #141414;
     border-radius: 999px; padding: 7px 14px; font-size: 13px;
   }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5b; }
@@ -176,7 +176,7 @@ const latest = (await getPosts()).slice(0, 3);
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
     overflow: hidden; display: flex; flex-direction: column;
   }
-  .shot { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #f0efea; }
+  .shot { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--placeholder); }
   .card-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }
   .card-body h3 { margin: 0; font-size: 16px; font-weight: 600; }
   .card-body p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); flex-grow: 1; }
@@ -211,11 +211,11 @@ const latest = (await getPosts()).slice(0, 3);
   .bottom h2 { margin: 0; font-size: 20px; font-weight: 600; }
   .about { flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px; }
   .about p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--body); }
-  .about h3 { margin: 10px 0 -4px; font-size: 12px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--mat); }
+  .about h3 { margin: 10px 0 -4px; font-size: 12px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent-text); }
   .exp { flex: 1 1 280px; display: flex; flex-direction: column; gap: 18px; }
   .timeline { list-style: none; margin: 0 0 0 4px; padding: 0; border-left: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 22px; }
   .timeline li { position: relative; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
-  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #b9b8b1; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--dot-muted); }
   .timeline li.current::before { background: var(--ink); }
   .role-title { font-size: 15px; font-weight: 500; }
   .where { font-size: 13px; color: var(--muted); }

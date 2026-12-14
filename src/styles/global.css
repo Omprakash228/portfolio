@@ -13,6 +13,53 @@
   --sans: 'Inter Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --wrap: clamp(1040px, 82vw, 1360px);
+  --prose: #2a2a27;
+  --code-inline: #efeee8;
+  --placeholder: #f0efea;
+  --dot-muted: #b9b8b1;
+  --warn: #b45309;
+  --mat-shadow: rgba(20, 60, 45, 0.5);
+  --accent-text: #24604a;
+  color-scheme: light;
+}
+
+/* Dark theme. Set by the toggle (data-theme on <html>), or follows the
+   system setting when the visitor hasn't picked one. */
+:root[data-theme='dark'] {
+  --paper: #101412;
+  --card: #181d1a;
+  --ink: #ecebe4;
+  --body: #cfcec7;
+  --muted: #a3a59e;
+  --line: #262c28;
+  --line-strong: #38403b;
+  --prose: #d9d8d1;
+  --code-inline: #222824;
+  --placeholder: #1f2421;
+  --dot-muted: #4a524d;
+  --warn: #f59e0b;
+  --mat-shadow: rgba(0, 0, 0, 0.6);
+  --accent-text: #7cc4a0;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #101412;
+    --card: #181d1a;
+    --ink: #ecebe4;
+    --body: #cfcec7;
+    --muted: #a3a59e;
+    --line: #262c28;
+    --line-strong: #38403b;
+    --prose: #d9d8d1;
+    --code-inline: #222824;
+    --placeholder: #1f2421;
+    --dot-muted: #4a524d;
+    --warn: #f59e0b;
+    --mat-shadow: rgba(0, 0, 0, 0.6);
+    --accent-text: #7cc4a0;
+    color-scheme: dark;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -71,7 +118,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
     radial-gradient(ellipse at 90% 100%, rgba(0,0,0,.22), transparent 60%);
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px, 100% 100%, 100% 100%;
   background-position: -1px -1px;
-  box-shadow: 0 20px 40px -24px rgba(20, 60, 45, 0.5);
+  box-shadow: 0 20px 40px -24px var(--mat-shadow);
 }
 .mat > * { position: relative; z-index: 1; }
 .mat::before { /* ruler ticks along the top edge */
