@@ -1,0 +1,88 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => !href.includes('#') && (path === href || path.startsWith(href + '/'));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#24604a" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="topnav" aria-label="Main">
+        <a href="/" class="brand">OMPRAKASH</a>
+        <div class="links">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </div>
+      </nav>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="foot">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+      </footer>
+    </div>
+
+    <script>
+      // Soft light that follows the pointer on any .mat[data-spotlight] panel.
+      // Mouse: follows and fades out on leave. Touch: lights up where you tap.
+      document.querySelectorAll<HTMLElement>('.mat[data-spotlight]').forEach((el) => {
+        const move = (e: PointerEvent) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--x', `${e.clientX - r.left}px`);
+          el.style.setProperty('--y', `${e.clientY - r.top}px`);
+          el.classList.add('lit');
+        };
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerdown', move);
+        el.addEventListener('pointerleave', (e) => {
+          if (e.pointerType === 'mouse') el.classList.remove('lit');
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .topnav {
+    display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+    padding: 28px 0;
+  }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; }
+  .links a { text-decoration: none; font-size: 14px; }
+  .links a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+  .foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);
+  }
+  @media (max-width: 560px) {
+    .topnav { gap: 12px 16px; }
+    .links { order: 3; width: 100%; gap: 22px; }
+  }
+</style>

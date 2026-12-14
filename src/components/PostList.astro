@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  large?: boolean;
+}
+const { posts, large = false } = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<ul class:list={['posts', { large }]}>
+  {posts.map((p) => (
+    <li data-tag={p.data.tag}>
+      <a href={`/blog/${p.id}/`}>
+        <span class="text">
+          <span class="title">{p.data.title}{p.data.draft && <em class="draft"> (draft)</em>}</span>
+          <span class="desc">{p.data.description}</span>
+        </span>
+        <span class="meta">
+          <span class="tag">{p.data.tag}</span>
+          <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .posts { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  li { border-top: 1px solid var(--line); }
+  li[hidden] { display: none; }
+  a {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 12px 32px; padding: 20px 0; text-decoration: none;
+  }
+  a:hover .title { text-decoration: underline; text-underline-offset: 4px; }
+  a:hover { color: inherit; }
+  .text { display: flex; flex-direction: column; gap: 6px; flex: 1 1 460px; }
+  .title { font-size: 17px; font-weight: 500; }
+  .large .title { font-size: 20px; letter-spacing: -0.01em; }
+  .large a { padding: 26px 0; }
+  .desc { font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .large .desc { font-size: 15px; }
+  .meta { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+  .draft { font-style: normal; color: #b45309; font-size: 13px; }
+</style>

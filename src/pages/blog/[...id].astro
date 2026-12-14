@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+import { site } from '../../data/site';
+import photo from '../../assets/images/profile.webp';
+import { Image } from 'astro:assets';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const words = post.body?.split(/\s+/).length ?? 0;
+const minutes = Math.max(1, Math.round(words / 220));
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title={post.data.title} description={post.data.description}>
+  <article class="post">
+    <a href="/blog" class="back">← All posts</a>
+    <span class="tag">{post.data.tag}</span>
+    <h1>{post.data.title}</h1>
+    <div class="meta">
+      <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time> · {minutes} min read
+      {post.data.draft && <span class="draft"> · Draft, only visible in dev</span>}
+    </div>
+
+    <div class="prose"><Content /></div>
+
+    {(older || newer) && (
+      <nav class="pager" aria-label="More posts">
+        {older ? <a href={`/blog/${older.id}/`}><span>Previous</span>{older.data.title}</a> : <span></span>}
+        {newer && <a href={`/blog/${newer.id}/`} class="next"><span>Next</span>{newer.data.title}</a>}
+      </nav>
+    )}
+
+    <div class="author">
+      <Image src={photo} alt="" width={112} height={112} />
+      <div>
+        <strong>Written by {site.name}</strong>
+        <span>Software engineer. Writing up what I learn, one post at a time.</span>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post { max-width: 680px; margin: 0 auto; padding: 48px 0 80px; display: flex; flex-direction: column; gap: 20px; }
+  .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .tag { align-self: flex-start; }
+  h1 { margin: 0; font-size: clamp(32px, 6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+  .meta { font-size: 14px; color: var(--muted); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .draft { color: #b45309; }
+
+  .prose { font-size: 18px; line-height: 1.75; color: #2a2a27; }
+  .prose :global(h2) { font-size: 24px; font-weight: 600; margin: 40px 0 8px; color: var(--ink); }
+  .prose :global(h3) { font-size: 20px; font-weight: 600; margin: 32px 0 8px; color: var(--ink); }
+  .prose :global(p) { margin: 0 0 20px; }
+  .prose :global(a) { color: var(--mat); text-underline-offset: 3px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 24px; margin: 0 0 20px; }
+  .prose :global(blockquote) { margin: 0 0 20px; padding-left: 18px; border-left: 3px solid var(--mat); color: var(--muted); }
+  .prose :global(img) { border-radius: 12px; margin: 8px 0 20px; }
+  .prose :global(:not(pre) > code) {
+    font-family: var(--mono); font-size: 0.85em; background: #efeee8; padding: 2px 6px; border-radius: 5px;
+  }
+  .prose :global(pre) {
+    font-family: var(--mono); font-size: 14px; line-height: 1.65; padding: 20px 22px; border-radius: 12px;
+    overflow-x: auto; margin: 0 0 24px; background: #141414 !important;
+  }
+
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 16px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .pager a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; flex: 1 1 260px; font-size: 16px; font-weight: 500; }
+  .pager a span { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .pager .next { text-align: right; }
+
+  .author { display: flex; align-items: center; gap: 16px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .author img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 40%; flex-shrink: 0; }
+  .author div { display: flex; flex-direction: column; gap: 4px; }
+  .author strong { font-size: 15px; }
+  .author span { font-size: 14px; line-height: 1.5; color: var(--muted); }
+</style>

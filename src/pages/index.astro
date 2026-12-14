@@ -1,0 +1,221 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { site, stack, projects, experience } from '../data/site';
+import { featured } from '../data/three';
+import { getPosts } from '../lib/posts';
+import photo from '../assets/images/profile.webp';
+
+const latest = (await getPosts()).slice(0, 3);
+---
+
+<Base>
+  <section class="mat hero" data-spotlight>
+    <div class="hero-text">
+      <span class="role mono">{site.role}</span>
+      <h1>Hey, I'm {site.name}.<br />I'm a full-stack engineer.</h1>
+      <p>{site.description}</p>
+      <div class="actions">
+        <a class="btn btn-cream" href={`mailto:${site.email}`}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+          <span class="email">{site.email}</span>
+        </a>
+        <a class="btn btn-ghost" href={site.resume} download="Omprakash-Resume.pdf">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+          Resume
+        </a>
+      </div>
+      <div class="social">
+        <a href={site.github}>GitHub ↗</a>
+        <a href={site.linkedin}>LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <Image src={photo} alt={`Photo of ${site.name}`} width={416} height={416} class="photo" loading="eager" />
+      {site.openToWork && (
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Open to opportunities</span>
+      )}
+    </div>
+  </section>
+
+  <section class="section first" id="projects">
+    <div class="section-head">
+      <h2>Featured projects</h2>
+      <a href={site.github}>More on GitHub</a>
+    </div>
+    <div class="cards">
+      {projects.map((p) => (
+        <article class="card">
+          <Image src={p.image} alt={`${p.title} screenshot`} widths={[400, 640, 800]} sizes="(max-width: 700px) 100vw, 420px" class="shot" />
+          <div class="card-body">
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <span class="mono small">{p.tags.join(' · ')}</span>
+            <div class="links">
+              {p.visit && <a href={p.visit}>Visit ↗</a>}
+              {p.code && <a href={p.code}>Code ↗</a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section stack">
+    <div class="section-head"><h2>Tech stack</h2></div>
+    <dl class="stack-groups">
+      {stack.map((g) => (
+        <div class="stack-row">
+          <dt class="mono">{g.group}</dt>
+          <dd class="chips">{g.items.map((s) => <span class="chip">{s}</span>)}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mat three" id="3d" data-spotlight>
+    <div class="three-head">
+      <div>
+        <span class="mono role">Off the clock</span>
+        <h2>3D work</h2>
+        <p>Scenes and objects I model and render in Blender, from first solid shapes to the final render.</p>
+      </div>
+      <a href="/3d">See all 3D work →</a>
+    </div>
+    <div class="bento">
+      {featured.map((r, i) => (
+        <a href="/3d" class:list={['tile', { big: i === 0 }]}>
+          <Image src={r.render} alt={r.title} widths={i === 0 ? [600, 900, 1200] : [400, 560, 800]} sizes={i === 0 ? '(max-width: 760px) 100vw, 620px' : '(max-width: 760px) 100vw, 320px'} />
+          <span class="mono label">{r.title}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2>Latest writing</h2>
+        <a href="/blog">All posts →</a>
+      </div>
+      <PostList posts={latest} />
+    </section>
+  )}
+
+  <section class="bottom">
+    <div id="about" class="about">
+      <h2>About</h2>
+      <h3 class="mono">The engineering side</h3>
+      <p>I am a Full-Stack Software Engineer with a passion for building tools that solve actual problems. Over the past 7 years, I have worked across the stack in healthcare and enterprise SaaS, ranging from architecting .NET microservices and Go APIs to optimizing complex dashboards for better performance. I enjoy the challenge of taking a slow or complex system and making it fast, secure, and easy to use.</p>
+      <p>Today I'm a Senior Software Engineer at Everest Engineering, where I built Dockit, a digital receipt platform with Shopify POS and Apple/Google Wallet support, and now build with GraphQL and React. I also work with AI-native workflows, from spec-driven development and RAG to integrating LLMs into production systems.</p>
+      <h3 class="mono">The creative side</h3>
+      <p>Outside of my professional work, I spend a lot of time exploring the intersection of code and 3D design. This led me to develop projects like BrandCraft, where I used Three.js to bridge the gap between 3D modeling and web interactivity. I love the process of bringing static ideas to life in a browser, from perfecting turntable animations to applying custom decals to 3D models.</p>
+      <h3 class="mono">The foundation</h3>
+      <p>I hold a Master's in Computer Science from Purdue University with a 4.0 GPA, and I'm an AWS Certified AI Practitioner. My approach focuses on writing clean, intentional code that lasts, particularly when I am provisioning infrastructure with Azure Bicep or implementing rate-limiting algorithms for an API.</p>
+    </div>
+    <div class="exp">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        {experience.map((e, i) => (
+          <li class:list={{ current: i === 0 }}>
+            <span class="role-title">{e.role}</span>
+            <span class="where">{e.company} · {e.years}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    margin-top: 8px; padding: clamp(36px, 7vw, 72px) clamp(22px, 6vw, 64px);
+    display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 48px); align-items: center; justify-content: space-between;
+  }
+  .hero-text { flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px; }
+  .role { font-size: 13px; color: var(--cream-muted); }
+  .hero h1 { margin: 0; font-size: clamp(36px, 9vw, 56px); line-height: 1.06; font-weight: 600; letter-spacing: -0.03em; }
+  .hero p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--cream-muted); max-width: 58ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+  .email { white-space: nowrap; }
+  @media (max-width: 420px) {
+    .actions .btn { font-size: 13px; padding: 12px 14px; gap: 6px; }
+  }
+  .social { display: flex; gap: 24px; font-size: 14px; }
+  .social a { text-underline-offset: 4px; }
+  .hero-photo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .photo {
+    width: 208px; height: 208px; border-radius: 50%; object-fit: cover; object-position: 50% 40%;
+    border: 1px solid rgba(243, 241, 231, 0.4); background: var(--mat-deep);
+  }
+  .pill {
+    display: flex; align-items: center; gap: 8px; background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font-size: 13px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5b; }
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; align-items: flex-start; }
+    .hero-text { flex: 0 0 auto; width: 100%; }
+    .hero-photo { order: -1; flex-direction: row; flex-wrap: wrap; }
+    .photo { width: 120px; height: 120px; }
+  }
+
+  .first { padding-top: 72px; }
+  .stack-groups { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .stack-row { display: grid; grid-template-columns: 150px 1fr; gap: 8px 20px; align-items: center; }
+  .stack-row dt { font-size: 13px; color: var(--muted); }
+  .chips { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 640px) { .stack-row { grid-template-columns: 1fr; } }
+
+  /* Project cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .shot { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #f0efea; }
+  .card-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }
+  .card-body h3 { margin: 0; font-size: 16px; font-weight: 600; }
+  .card-body p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); flex-grow: 1; }
+  .small { font-size: 12px; color: var(--muted); }
+  .links { display: flex; gap: 18px; }
+  .links a { font-size: 14px; font-weight: 500; }
+
+  /* 3D panel */
+  .three { margin-bottom: 80px; padding: clamp(32px, 5vw, 48px) clamp(20px, 4vw, 40px) clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 28px; }
+  .three-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .three-head > div { display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+  .three h2 { margin: 0; font-size: 32px; font-weight: 600; }
+  .three p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--cream-muted); }
+  .three-head > a { font-size: 14px; font-weight: 500; }
+  .bento { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: clamp(300px, 40vw, 420px); }
+  .tile { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(243,241,231,0.3); }
+  .tile.big { grid-row: span 2; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .tile:hover img { transform: scale(1.03); }
+  .label {
+    position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: var(--cream);
+    background: rgba(20, 64, 47, 0.85); padding: 4px 8px; border-radius: 6px;
+  }
+  @media (max-width: 760px) {
+    .bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; }
+    .tile { aspect-ratio: 1; }
+    .tile.big { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
+  }
+
+  /* About + experience */
+  .bottom { display: flex; flex-wrap: wrap; gap: 56px; padding: 64px 0 72px; border-top: 1px solid var(--line); }
+  .bottom h2 { margin: 0; font-size: 20px; font-weight: 600; }
+  .about { flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px; }
+  .about p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--body); }
+  .about h3 { margin: 10px 0 -4px; font-size: 12px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--mat); }
+  .exp { flex: 1 1 280px; display: flex; flex-direction: column; gap: 18px; }
+  .timeline { list-style: none; margin: 0 0 0 4px; padding: 0; border-left: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 22px; }
+  .timeline li { position: relative; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #b9b8b1; }
+  .timeline li.current::before { background: var(--ink); }
+  .role-title { font-size: 15px; font-weight: 500; }
+  .where { font-size: 13px; color: var(--muted); }
+</style>

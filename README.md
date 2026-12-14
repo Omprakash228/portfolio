@@ -1,38 +1,55 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# omprakash-l.dev
 
-## Getting Started
+My portfolio and blog. Built with [Astro](https://astro.build).
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm install
+npm run dev      # http://localhost:4321, drafts visible
+npm run build    # production build in dist/, drafts left out
+npm run preview  # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Write a blog post
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Add a Markdown file to `src/content/blog/`. The file name becomes the URL, so
+   `src/content/blog/my-first-post.md` is published at `/blog/my-first-post/`.
+2. Start it with this front matter:
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+   ```md
+   ---
+   title: My first post
+   description: One line that shows in the post list and in link previews.
+   tag: Go            # used for the topic filters on /blog
+   date: 2026-12-20
+   draft: true        # visible in `npm run dev` only
+   ---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+   Write here. Code blocks, images, links and headings all work.
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+3. When it's ready, set `draft: false`, commit and push. Vercel rebuilds the site.
 
-## Learn More
+Images for a post can sit next to it (for example `src/content/blog/my-first-post/diagram.png`)
+and be linked as `![Diagram](./my-first-post/diagram.png)`.
 
-To learn more about Next.js, take a look at the following resources:
+New tags get their own filter button on `/blog` automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Writing in Obsidian:** open `src/content/blog` as a vault (or add it to your existing vault)
+and write there. Obsidian's front matter editor handles the fields above.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Edit the rest of the site
 
-## Deploy on Vercel
+| What | Where |
+| --- | --- |
+| Name, email, links, "Open to opportunities" | `src/data/site.ts` |
+| Tech stack, projects, experience | `src/data/site.ts` |
+| 3D pieces (thumbnail, solid view, render) | `src/assets/three/<name>/` + `src/data/three.ts` |
+| Project screenshots | `src/assets/projects/` |
+| Résumé | `public/resume.pdf` |
+| Colors, fonts, the green mat | `src/styles/global.css` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+To add a 3D piece: make a folder in `src/assets/three/` with `thumbnail.webp`, `solid.webp`
+and `render.webp`, then add a line to `src/data/three.ts`. The viewer shows the solid view
+and the render side by side with a slider.
