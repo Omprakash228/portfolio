@@ -24,6 +24,7 @@ The average (mean) blends everything together. So one 10-second request can hide
 | p95          | 1 in 20 requests is slower than this   |
 | p99          | 1 in 100 requests is slower than this  |
 | p999         | 1 in 1000 requests is slower than this |
+
 The median tells you what a typical user sees. The high percentiles, often called tail latency, tell you about the unlucky ones.
 
 ## Why the tail matters more than it looks

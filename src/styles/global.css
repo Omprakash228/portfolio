@@ -73,7 +73,7 @@ body {
 }
 a { color: inherit; }
 a:hover { color: var(--muted); }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { letter-spacing: -0.02em; }
 :focus-visible { outline: 2px solid var(--mat); outline-offset: 3px; border-radius: 4px; }
 
