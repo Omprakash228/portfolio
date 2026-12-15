@@ -109,15 +109,19 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .mat {
   position: relative; overflow: hidden; border-radius: 20px; color: var(--cream);
   background-color: var(--mat);
+  /* Layers, top to bottom: light and shadow texture, a soft green patch that
+     fades the grid out behind the text, then the grid lines.
+     Each panel can move the patch with --fade-at and --fade-size. */
   background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.12), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(0,0,0,.22), transparent 60%),
+    radial-gradient(ellipse var(--fade-size, 70% 80%) at var(--fade-at, 30% 50%), rgb(36 96 74 / .7) 25%, rgb(36 96 74 / 0) 100%),
     linear-gradient(rgba(255,255,255,.30) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.30) 1px, transparent 1px),
     linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
-    radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.12), transparent 55%),
-    radial-gradient(ellipse at 90% 100%, rgba(0,0,0,.22), transparent 60%);
-  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px, 100% 100%, 100% 100%;
-  background-position: -1px -1px;
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: 0 0, 0 0, 0 0, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
   box-shadow: 0 20px 40px -24px var(--mat-shadow);
 }
 .mat > * { position: relative; z-index: 1; }

@@ -134,6 +134,7 @@ const latest = (await getPosts()).slice(0, 3);
     margin-top: 8px; padding: clamp(36px, 7vw, 72px) clamp(22px, 6vw, 64px);
     display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 48px); align-items: center; justify-content: space-between;
   }
+  .hero { --fade-at: 30% 55%; --fade-size: 72% 85%; }
   .hero-text { flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px; }
   .role { font-size: 13px; color: var(--cream-muted); }
   .hero h1 { margin: 0; font-size: clamp(36px, 9vw, 56px); line-height: 1.06; font-weight: 600; letter-spacing: -0.03em; }
@@ -157,7 +158,7 @@ const latest = (await getPosts()).slice(0, 3);
   }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5b; }
   @media (max-width: 900px) {
-    .hero { flex-direction: column; align-items: flex-start; }
+    .hero { flex-direction: column; align-items: flex-start; --fade-at: 50% 60%; --fade-size: 130% 78%; }
     .hero-text { flex: 0 0 auto; width: 100%; }
     .hero-photo { order: -1; flex-direction: row; flex-wrap: wrap; }
     .photo { width: 120px; height: 120px; }
@@ -185,7 +186,7 @@ const latest = (await getPosts()).slice(0, 3);
   .links a { font-size: 14px; font-weight: 500; }
 
   /* 3D panel */
-  .three { margin-bottom: 80px; padding: clamp(32px, 5vw, 48px) clamp(20px, 4vw, 40px) clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 28px; }
+  .three { --fade-at: 25% 12%; --fade-size: 75% 40%; margin-bottom: 80px; padding: clamp(32px, 5vw, 48px) clamp(20px, 4vw, 40px) clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 28px; }
   .three-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
   .three-head > div { display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
   .three h2 { margin: 0; font-size: 32px; font-weight: 600; }
