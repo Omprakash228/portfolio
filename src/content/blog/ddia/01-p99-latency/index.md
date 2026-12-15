@@ -1,6 +1,6 @@
 ---
 title: Why p99 latency matters more than the average
-description: Notes from DDIA chapter 1 on describing performances, and why averages hide your slowest users
+description: Notes from DDIA chapter 1 on describing performance, and why averages hide your slowest users
 tag: Systems
 date: 2026-12-16
 ---
@@ -61,12 +61,6 @@ After both fixes, the same scenario loaded in about 3 seconds. I fixed both at t
 Looking back with DDIA in mind, this was a tail problem. The common case was fast, and the slow case was hidden behind fast defaults. If we had averaged load times across all users, the number would have looked fine. And I only knew about the 50 seconds because I went and measured that one scenario by hand.
 
 If I did it again, I'd track p95 and p99 load times from real users, split by study size. A slow "show all" on large studies would show up there on its own, without anyone having to open dev tools.
-
-## How I'd explain it in an interview
-- Response time is a distribution, not one number. I use the median for the typical case and p95/p99 for the tail.
-- The tail matters because heavy users tend to land in it, and because fan-out amplifies it: five calls that are each slow 1% of the time make about 5% of pages slow.
-- Measure from the client, because queueing and head-of-line blocking don't show up in server timings.
-- Pick a percentile target based on cost, and aggregate histograms, never averaged percentiles.
 
 ## Takeaway
 The average tells you how the system is doing on paper. The median and p99 tell you how your users are actually doing.
