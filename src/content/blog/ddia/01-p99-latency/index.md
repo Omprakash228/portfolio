@@ -4,7 +4,6 @@ description: Notes from DDIA chapter 1 on describing performance, and why averag
 tag: Systems
 date: 2026-12-16
 ---
-# Why p99 latency matters more than the average
 "Our average response time is 200ms. So why are people saying the app feels slow?"
 
 I've heard some version of this question more than once, and chapter 1 of *Designing Data-Intensive Applications* has an answer: **The average is the wrong number to look at**.
