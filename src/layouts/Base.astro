@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 import { site, nav } from '../data/site';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title?: string;
@@ -37,6 +38,7 @@ const isActive = (href: string) => !href.includes('#') && (path === href || path
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch {}
     </script>
+    <Analytics />
   </head>
   <body>
     <div class="wrap">
