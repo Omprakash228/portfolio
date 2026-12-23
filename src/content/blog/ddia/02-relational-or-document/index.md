@@ -77,7 +77,6 @@ We went with Cosmos, mainly because of the structure. Looking at it now, a lot o
 - **A questionnaire was one document.** Sections, questions and child questions all lived inside it, each with its order. Loading a questionnaire was one read.
 - **Responses were separate documents.** One questionnaire gets responses from many sites, so embedding the answers didn't work. Each response pointed back to its questionnaire by ID. Even inside a document database, the relationship that didn't fit in the tree went back to references, the relational way.
 - **Lookups stayed as IDs.** Study, state and country were stored as IDs and resolved in code. That's the "join in the application" trade-off DDIA describes, and for us it was manageable.
-- **Reporting was planned separately.** We mostly read one questionnaire at a time. For reporting across sites, the plan was to process the data into a column store. I left before that was built, but it's a common way around the document model's weakness at queries across many records.
 
 Looking back, I think it was the right call. The structure kept changing, and the lookups were simple enough to handle in code. On the JSON column, my guess in hindsight is that SQL Server's JSON support at the time was part of it. JSON was stored as plain text, and the native JSON type only became generally available in Azure SQL in 2025.
 
