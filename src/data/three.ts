@@ -28,11 +28,14 @@ const piece = (title: string, folder: string): ThreePiece => ({
 
 // Same order as the 3D section on omprakash-l.dev.
 export const pieces: ThreePiece[] = [
-  piece('Clock', 'clock'),
+  piece('Japanese Tree', 'japantree'),
+  piece('Floating Houses', 'floatinghouses'),
   piece('Bug', 'bug'),
   piece('Captain America', 'ca'),
   piece('Rolex', 'rolex'),
+  piece('Clock', 'clock'),
   piece('Newton Cradle', 'newtoncradle'),
+  piece('Halloween', 'halloween'),
   piece('Kinetic Toy', 'kinetictoy'),
   piece('Guitar', 'guitar'),
   piece('Mjolnir', 'mjolnir'),
@@ -44,9 +47,7 @@ export const pieces: ThreePiece[] = [
   piece('Robin', 'robin'),
   piece('Windmill', 'windmill'),
   piece('Radio', 'radio'),
-  piece('Halloween', 'halloween'),
   piece('Chess', 'chess'),
-  piece('Floating Houses', 'floatinghouses'),
 ];
 
 // Shown in the 3D panel on the home page (first one is the big tile).
