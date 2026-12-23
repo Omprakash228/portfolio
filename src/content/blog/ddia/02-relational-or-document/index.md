@@ -1,6 +1,6 @@
 ---
 title: Relational or document? Choosing a data model for questionnaires
-description: When a document database fits, when it doesn't, and a real choice between SQL and Cosmos DB.
+description: When a document database fits, when it doesn't, and a real choice between SQL and a document database.
 tag: Systems
 date: 2026-12-23
 draft: false
@@ -40,19 +40,19 @@ The line between the two is also blurring. Most relational databases can now sto
 
 ## In the wild
 
-At Medpace, I worked on a site feasibility project. Before a clinical trial starts, sites (hospitals and clinics) fill in a questionnaire so the study team can check whether they can run it.
+At a previous job, I worked on a system for long questionnaires that many organizations had to fill in.
 
-Each questionnaire belonged to a study and was split into sections. Some sections, like the principal investigator's details, were in every questionnaire. Others were specific to the study. Inside a section you'd have individual questions (text fields, checkboxes, radio buttons, dropdowns) or grouped forms, where several fields only make sense together. An address is the obvious one: line 1 on its own isn't useful. Questions could also have child questions, which could have their own children.
+Each questionnaire belonged to a project and was split into sections. Some sections, like contact details, were in every questionnaire. Others were specific to the project. Inside a section you'd have individual questions (text fields, checkboxes, radio buttons, dropdowns) or grouped forms, where several fields only make sense together. An address is the obvious one: line 1 on its own isn't useful. Questions could also have child questions, which could have their own children.
 
 Here's a simplified, made-up example of the shape (not the real schema):
 
 ```json
 {
   "id": "q-123",
-  "studyId": "study-42",
+  "projectId": "project-42",
   "sections": [
     {
-      "title": "Principal investigator",
+      "title": "Contact details",
       "mandatory": true,
       "components": [
         { "type": "text", "order": 1, "label": "Full name" },
@@ -68,17 +68,17 @@ Here's a simplified, made-up example of the shape (not the real schema):
 }
 ```
 
-So it was a tree, and its shape changed from study to study.
+So it was a tree, and its shape changed from project to project.
 
-The team discussed SQL vs. Azure Cosmos DB. The case for Cosmos was the dynamic structure. The case for SQL was queryability: every questionnaire referenced a study, addresses referenced states and countries, and lookups like those are exactly what joins are for. Storing JSON in a SQL column also came up as a middle ground, though I don't remember why we didn't go that way.
+The team discussed SQL vs. a document database. The case for the document database was the dynamic structure. The case for SQL was queryability: every questionnaire referenced a project, addresses referenced states and countries, and lookups like those are exactly what joins are for. Storing JSON in a SQL column also came up as a middle ground, though I don't remember why we didn't go that way.
 
-We went with Cosmos, mainly because of the structure. Looking at it now, a lot of what DDIA describes shows up in what we built:
+We went with the document database, mainly because of the structure. Looking at it now, a lot of what DDIA describes shows up in what we built:
 
 - **A questionnaire was one document.** Sections, questions and child questions all lived inside it, each with its order. Loading a questionnaire was one read.
-- **Responses were separate documents.** One questionnaire gets responses from many sites, so embedding the answers didn't work. Each response pointed back to its questionnaire by ID. Even inside a document database, the relationship that didn't fit in the tree went back to references, the relational way.
-- **Lookups stayed as IDs.** Study, state and country were stored as IDs and resolved in code. That's the "join in the application" trade-off DDIA describes, and for us it was manageable.
+- **Responses were separate documents.** One questionnaire gets responses from many organizations, so embedding the answers didn't work. Each response pointed back to its questionnaire by ID. Even inside a document database, the relationship that didn't fit in the tree went back to references, the relational way.
+- **Lookups stayed as IDs.** The project, state and country were stored as IDs and resolved in code. That's the "join in the application" trade-off DDIA describes, and for us it was manageable.
 
-Looking back, I think it was the right call. The structure kept changing, and the lookups were simple enough to handle in code. On the JSON column, my guess in hindsight is that SQL Server's JSON support at the time was part of it. JSON was stored as plain text, and the native JSON type only became generally available in Azure SQL in 2025.
+Looking back, I think it was the right call. The structure kept changing, and the lookups were simple enough to handle in code. On the JSON column, my guess in hindsight is that the JSON support in our SQL database at the time was part of it. JSON was stored as plain text, without a native JSON type.
 
 ## Takeaway
 

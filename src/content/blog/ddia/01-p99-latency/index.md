@@ -49,9 +49,9 @@ Amazon drew the line at p99.9. Going to p99.99 was judged too expensive for what
 There's also a cost in measuring. You can't take the p99 from each server, or each minute, and average them. The result is meaningless. You have to keep the full distribution (a histogram) and merge those instead. That's why monitoring tools store histograms and not just a single number per interval.
 
 ## In the wild
-At Medpace, I worked on an essential regulatory documents dashboard. It was paginated and loaded 10 rows at a time. For that default view, and for smaller studies in general, it loaded in 1 to 2 seconds. Nobody had a problem with it.
+At a previous job, I worked on a document dashboard. It was paginated and loaded 10 rows at a time. For that default view, and for smaller projects in general, it loaded in 1 to 2 seconds. Nobody had a problem with it.
 
-The problem was "show all." For a large study, that meant about 4,000 rows, and it took around 50 seconds. I measured it in the browser dev tools against UAT, which had production-sized data. I loaded it 10 to 15 times and averaged the results.
+The problem was "show all." For a large project, that meant about 4,000 rows, and it took around 50 seconds. I measured it in the browser dev tools against a test environment with production-sized data. I loaded it 10 to 15 times and averaged the results.
 
 There were two causes:
 
@@ -62,7 +62,7 @@ After both fixes, the same scenario loaded in about 3 seconds. I fixed both at t
 
 Looking back with DDIA in mind, this was a tail problem. The common case was fast, and the slow case was hidden behind fast defaults. If we had averaged load times across all users, the number would have looked fine. And I only knew about the 50 seconds because I went and measured that one scenario by hand.
 
-If I did it again, I'd track p95 and p99 load times from real users, split by study size. A slow "show all" on large studies would show up there on its own, without anyone having to open dev tools.
+If I did it again, I'd track p95 and p99 load times from real users, split by project size. A slow "show all" on large projects would show up there on its own, without anyone having to open dev tools.
 
 ## Takeaway
 The average tells you how the system is doing on paper. The median and p99 tell you how your users are actually doing.
