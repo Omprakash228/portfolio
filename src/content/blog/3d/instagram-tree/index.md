@@ -6,7 +6,7 @@ date: 2026-12-26
 draft: false
 ---
 
-It was 2 a.m. and I was doomscrolling. Then I hit a reel by [@zaczaclee](https://www.instagram.com/reel/DePC0GQqK71/), and a few seconds of it stuck with me: a lone tree with orange autumn leaves, standing over a field of purple flowers, under a big blue sky full of clouds.
+I was doomscrolling when I hit a reel by [@zaczaclee](https://www.instagram.com/reel/DePC0GQqK71/), and a few seconds of it stuck with me: a lone tree with orange autumn leaves, standing over a field of purple flowers, under a big blue sky full of clouds.
 
 A normal person would have saved it and kept scrolling. I opened Blender and tried to recreate the shot.
 
