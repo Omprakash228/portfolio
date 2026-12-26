@@ -44,6 +44,9 @@ export type Project = {
   image: ImageMetadata;
   visit?: string;
   code?: string;
+  // Blog post about this project: its folder path under src/content/blog,
+  // e.g. 'go/shortly-token-bucket'. The card shows "Read the write-up" once it's published.
+  post?: string;
 };
 
 // Same projects as the Web Projects section on omprakash-l.dev.

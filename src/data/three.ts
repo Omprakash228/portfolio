@@ -17,10 +17,14 @@ export type ThreePiece = {
   thumbnail: ImageMetadata;
   solid: ImageMetadata;
   render: ImageMetadata;
+  // Blog post about this piece (folder path under src/content/blog).
+  // Its caption shows "Breakdown" once the post is published.
+  post?: string;
 };
 
-const piece = (title: string, folder: string): ThreePiece => ({
+const piece = (title: string, folder: string, post?: string): ThreePiece => ({
   title,
+  post,
   thumbnail: get(folder, 'thumbnail'),
   solid: get(folder, 'solid'),
   render: get(folder, 'render'),
@@ -28,7 +32,7 @@ const piece = (title: string, folder: string): ThreePiece => ({
 
 // Same order as the 3D section on omprakash-l.dev.
 export const pieces: ThreePiece[] = [
-  piece('Japanese Tree', 'japantree'),
+  piece('Japanese Tree', 'japantree', '3d/instagram-tree'),
   piece('Floating Houses', 'floatinghouses'),
   piece('Bug', 'bug'),
   piece('Captain America', 'ca'),
