@@ -90,9 +90,64 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience = [
-  { role: 'Senior Software Engineer', company: 'Everest Engineering', years: '2026 – now' },
-  { role: 'Software Engineer II', company: 'Medpace', years: '2023 – 2025' },
-  { role: 'Senior Software Developer', company: 'Propel Technology Group', years: '2020 – 2021' },
-  { role: 'Software Developer', company: 'Orion Innovation', years: '2017 – 2020' },
+// Numbers from the résumé, shown on the mat under the hero.
+export const highlights = [
+  { value: '7 yrs', label: 'full-stack, healthcare and enterprise SaaS' },
+  { value: '50s → 3s', label: 'dashboard load time at Medpace' },
+  { value: '99.9%', label: 'telemetry persisted through failures' },
+  { value: '10+', label: 'junior developers mentored' },
+];
+
+export type Job = {
+  company: string;
+  role: string;
+  place: string;
+  dates: string;
+  // Wrap a phrase in **double stars** to make it bold.
+  points: string[];
+};
+
+export const experience: Job[] = [
+  {
+    company: 'Everest Engineering',
+    role: 'Senior Software Engineer',
+    place: 'Bengaluru',
+    dates: 'Mar 2026 – now',
+    points: [
+      'Built Dockit, digital receipts for an Australian retailer targeting **100K+ users**, so shoppers skip the paper slip.',
+      'Shipped the **Shopify POS** integration and **Apple / Google Wallet** passes, with no personal data shared.',
+      'Now on Equiem, building with GraphQL and React.',
+    ],
+  },
+  {
+    company: 'Medpace',
+    role: 'Software Engineer II',
+    place: 'Cincinnati, US',
+    dates: 'Jul 2023 – Oct 2025',
+    points: [
+      "Cut a dashboard's load time from **50s to 3s** (**94% faster**) with backend refactoring and SQL tuning.",
+      'Replaced emailed agreements with **CDA routing** on Adobe Sign and a questionnaire engine on Cosmos DB.',
+      'Owned the Site Feasibility Azure setup in **Bicep**, from requirements to production.',
+    ],
+  },
+  {
+    company: 'Propel Technology Group',
+    role: 'Senior Software Developer',
+    place: 'Chennai',
+    dates: 'Jul 2020 – Dec 2021',
+    points: [
+      'Built .NET microservices ingesting network telemetry for PCTEL with **99.9% data persistence**.',
+      'Split writes from reads with CQRS to keep dashboards **under a second**.',
+    ],
+  },
+  {
+    company: 'Orion Innovation',
+    role: 'Software Developer',
+    place: 'Chennai',
+    dates: 'Jun 2017 – May 2020',
+    points: [
+      "Built a document-routing engine for Deloitte's international travel compliance.",
+      'Mentored **10+ junior developers** through their first year.',
+    ],
+  },
 ];

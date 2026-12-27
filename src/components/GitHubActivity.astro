@@ -1,0 +1,96 @@
+---
+import type { Activity, Day } from '../lib/github';
+
+interface Props { activity: Activity; profile: string }
+const { activity, profile } = Astro.props;
+
+// Columns are weeks, Sunday on top, like GitHub's own calendar.
+const first = new Date(activity.days[0].date + 'T00:00:00Z');
+const cells: (Day | null)[] = [...Array(first.getUTCDay()).fill(null), ...activity.days];
+const weeks: (Day | null)[][] = [];
+for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const months: { col: number; name: string }[] = [];
+weeks.forEach((week, col) => {
+  const d = week.find(Boolean);
+  if (!d) return;
+  const m = new Date(d.date + 'T00:00:00Z').getUTCMonth();
+  const prev = months.at(-1);
+  if (!prev || (monthNames[m] !== prev.name && col - prev.col >= 3)) months.push({ col, name: monthNames[m] });
+});
+
+const fmt = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const label = (d: Day) => `${d.count === 0 ? 'No' : d.count} contribution${d.count === 1 ? '' : 's'} on ${fmt(d.date)}`;
+const n = (x: number) => x.toLocaleString('en-US');
+---
+
+<section class="mat gh" data-spotlight aria-labelledby="gh-title">
+  <div class="gh-head">
+    <div class="gh-title">
+      <h2 id="gh-title">GitHub activity</h2>
+      <span>Daily contributions over the last year</span>
+    </div>
+    <dl class="gh-stats">
+      <div><dt>contributions</dt><dd>{n(activity.total)}</dd></div>
+      <div><dt>longest streak</dt><dd>{activity.longestStreak} {activity.longestStreak === 1 ? 'day' : 'days'}</dd></div>
+      <div><dt>current streak</dt><dd>{activity.currentStreak} {activity.currentStreak === 1 ? 'day' : 'days'}</dd></div>
+    </dl>
+  </div>
+
+  <div class="gh-scroll" data-gh-scroll>
+    <div class="gh-grid" style={`--weeks: ${weeks.length}`}>
+      {months.map((m) => <span class="gh-month mono" style={`grid-column: ${m.col + 1}`}>{m.name}</span>)}
+      {weeks.map((week, col) =>
+        week.map((d, row) =>
+          d ? (
+            <span class={`gh-day l${d.level}`} style={`grid-column: ${col + 1}; grid-row: ${row + 2}`} title={label(d)} aria-label={label(d)}></span>
+          ) : null,
+        ),
+      )}
+    </div>
+  </div>
+
+  <div class="gh-foot">
+    <span class="gh-legend mono" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span>
+    <a href={profile}>View on GitHub ↗</a>
+  </div>
+</section>
+
+<script>
+  // On narrow screens the calendar scrolls sideways: start at the most recent weeks.
+  document.querySelectorAll<HTMLElement>('[data-gh-scroll]').forEach((el) => { el.scrollLeft = el.scrollWidth; });
+</script>
+
+<style>
+  .gh { --fade-at: 20% 10%; --fade-size: 70% 45%; margin-bottom: 80px; padding: clamp(24px, 4vw, 36px); display: flex; flex-direction: column; gap: 22px; }
+  .gh-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 36px; }
+  .gh-title { display: flex; flex-direction: column; gap: 4px; }
+  .gh-title h2 { margin: 0; font-size: 20px; font-weight: 600; }
+  .gh-title span { font-size: 13px; color: var(--cream-muted); }
+  .gh-stats { margin: 0; display: flex; flex-wrap: wrap; gap: 14px 36px; }
+  .gh-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
+  .gh-stats dd { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .gh-stats dt { font-size: 12px; color: var(--cream-muted); }
+
+  .gh-scroll { overflow-x: auto; background: rgba(16, 44, 33, 0.55); border-radius: 12px; padding: 18px 20px; scrollbar-width: thin; }
+  .gh-grid {
+    --cell: 12px; --gap: 3px;
+    display: grid; grid-template-columns: repeat(var(--weeks), var(--cell)); grid-template-rows: 14px repeat(7, var(--cell));
+    gap: var(--gap); width: max-content; margin: 0 auto;
+  }
+  @media (min-width: 1000px) { .gh-grid { --cell: 13px; } }
+  .gh-month { grid-row: 1; font-size: 11px; color: var(--cream-muted); white-space: nowrap; line-height: 14px; }
+  .gh-day, .gh-legend i { border-radius: 3px; }
+  .l0 { background: rgba(243, 241, 231, 0.1); }
+  .l1 { background: rgba(243, 241, 231, 0.3); }
+  .l2 { background: rgba(243, 241, 231, 0.52); }
+  .l3 { background: rgba(243, 241, 231, 0.76); }
+  .l4 { background: var(--cream); }
+
+  .gh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .gh-legend { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--cream-muted); }
+  .gh-legend i { display: inline-block; width: 11px; height: 11px; }
+  .gh-foot a { font-size: 14px; font-weight: 500; }
+</style>

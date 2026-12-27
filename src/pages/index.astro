@@ -2,13 +2,20 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import { site, stack, projects, experience } from '../data/site';
+import GitHubActivity from '../components/GitHubActivity.astro';
+import { site, stack, projects, experience, highlights } from '../data/site';
 import { featured } from '../data/three';
 import { getPosts, postLinker } from '../lib/posts';
+import { getActivity } from '../lib/github';
 import photo from '../assets/images/profile.webp';
 
 const latest = (await getPosts()).slice(0, 3);
 const postHref = await postLinker();
+const activity = await getActivity(site.github.split('/').pop()!);
+
+// "**text**" in experience points becomes bold. Everything else is escaped.
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const bold = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 ---
 
 <Base>
@@ -40,7 +47,37 @@ const postHref = await postLinker();
     </div>
   </section>
 
-  <section class="section first" id="projects">
+  <section class="section first" aria-labelledby="highlights-title">
+    <div class="section-head"><h2 id="highlights-title">Highlights</h2></div>
+    <dl class="mat highlights" data-spotlight>
+      {highlights.map((h) => (
+        <div class="hl"><dt>{h.label}</dt><dd>{h.value}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="section-head"><h2>Experience <span class="count mono">/ {experience.length}</span></h2></div>
+    <ol class="jobs">
+      {experience.map((job, i) => (
+        <li class="job">
+          <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
+          <div class="job-body">
+            <div class="job-title">
+              <h3>{job.company}</h3>
+              <span>{job.role} · {job.place}</span>
+            </div>
+            <ul>
+              {job.points.map((pt) => <li set:html={bold(pt)} />)}
+            </ul>
+          </div>
+          <span class="dates mono">{job.dates}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" id="projects">
     <div class="section-head">
       <h2>Featured projects</h2>
       <a href={site.github}>More on GitHub</a>
@@ -63,6 +100,8 @@ const postHref = await postLinker();
       ))}
     </div>
   </section>
+
+  {activity && <GitHubActivity activity={activity} profile={site.github} />}
 
   <section class="section stack">
     <div class="section-head"><h2>Tech stack</h2></div>
@@ -108,24 +147,20 @@ const postHref = await postLinker();
   <section class="bottom">
     <div id="about" class="about">
       <h2>About</h2>
-      <h3 class="mono">The engineering side</h3>
-      <p>I am a Full-Stack Software Engineer with a passion for building tools that solve actual problems. Over the past 7 years, I have worked across the stack in healthcare and enterprise SaaS, ranging from architecting .NET microservices and Go APIs to optimizing complex dashboards for better performance. I enjoy the challenge of taking a slow or complex system and making it fast, secure, and easy to use.</p>
-      <p>Today I'm a Senior Software Engineer at Everest Engineering, where I built Dockit, a digital receipt platform with Shopify POS and Apple/Google Wallet support, and now build with GraphQL and React. I also work with AI-native workflows, from spec-driven development and RAG to integrating LLMs into production systems.</p>
-      <h3 class="mono">The creative side</h3>
-      <p>Outside of my professional work, I spend a lot of time exploring the intersection of code and 3D design. This led me to develop projects like BrandCraft, where I used Three.js to bridge the gap between 3D modeling and web interactivity. I love the process of bringing static ideas to life in a browser, from perfecting turntable animations to applying custom decals to 3D models.</p>
-      <h3 class="mono">The foundation</h3>
-      <p>I hold a Master's in Computer Science from Purdue University with a 4.0 GPA, and I'm an AWS Certified AI Practitioner. My approach focuses on writing clean, intentional code that lasts, particularly when I am provisioning infrastructure with Azure Bicep or implementing rate-limiting algorithms for an API.</p>
-    </div>
-    <div class="exp">
-      <h2>Experience</h2>
-      <ol class="timeline">
-        {experience.map((e, i) => (
-          <li class:list={{ current: i === 0 }}>
-            <span class="role-title">{e.role}</span>
-            <span class="where">{e.company} · {e.years}</span>
-          </li>
-        ))}
-      </ol>
+      <div class="about-cols">
+        <div>
+          <h3 class="mono">The engineering side</h3>
+          <p>I enjoy the challenge of taking a slow or complex system and making it fast, secure, and easy to use. I also work with AI-native workflows, from spec-driven development and RAG to integrating LLMs into production systems.</p>
+        </div>
+        <div>
+          <h3 class="mono">The creative side</h3>
+          <p>Outside of my professional work, I spend a lot of time exploring the intersection of code and 3D design. This led me to develop projects like BrandCraft, where I used Three.js to bridge the gap between 3D modeling and web interactivity.</p>
+        </div>
+        <div>
+          <h3 class="mono">The foundation</h3>
+          <p>I hold a Master's in Computer Science from Purdue University with a 4.0 GPA, and I'm an AWS Certified AI Practitioner.</p>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
@@ -167,6 +202,38 @@ const postHref = await postLinker();
   }
 
   .first { padding-top: 72px; }
+
+  /* Highlights */
+  .highlights { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); --fade-at: 50% 50%; --fade-size: 90% 160%; }
+  .hl { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 22px; }
+  .hl + .hl { border-left: 1px solid rgba(243, 241, 231, 0.25); }
+  .hl dd { margin: 0; font-size: clamp(24px, 3vw, 30px); font-weight: 600; letter-spacing: -0.02em; color: var(--cream); }
+  .hl dt { font-size: 13px; line-height: 1.45; color: var(--cream-muted); }
+  @media (max-width: 760px) {
+    .highlights { grid-template-columns: 1fr 1fr; }
+    .hl:nth-child(3) { border-left: 0; }
+    .hl:nth-child(n + 3) { border-top: 1px solid rgba(243, 241, 231, 0.25); }
+  }
+
+  /* Experience */
+  .count { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .jobs { list-style: none; margin: 0; padding: 0; }
+  .job { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px 20px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .job:last-child { border-bottom: 1px solid var(--line); }
+  .num { font-size: 13px; color: var(--accent-text); padding-top: 3px; }
+  .job-body { display: flex; flex-direction: column; gap: 10px; }
+  .job-title { display: flex; flex-direction: column; gap: 2px; }
+  .job-title h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .job-title span { font-size: 14px; color: var(--muted); }
+  .job ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .job ul li { font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .job ul :global(strong) { font-weight: 600; color: var(--ink); }
+  .dates { font-size: 12px; color: var(--muted); padding-top: 4px; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .job { grid-template-columns: 32px minmax(0, 1fr); }
+    .dates { grid-column: 2; grid-row: 1; padding-top: 0; }
+    .job-body { grid-column: 2; }
+  }
   .stack-groups { margin: 0; display: flex; flex-direction: column; gap: 14px; }
   .stack-row { display: grid; grid-template-columns: 150px 1fr; gap: 8px 20px; align-items: center; }
   .stack-row dt { font-size: 13px; color: var(--muted); }
@@ -210,17 +277,13 @@ const postHref = await postLinker();
     .tile.big { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
   }
 
-  /* About + experience */
+  /* About */
   .bottom { display: flex; flex-wrap: wrap; gap: 56px; padding: 64px 0 72px; border-top: 1px solid var(--line); }
   .bottom h2 { margin: 0; font-size: 20px; font-weight: 600; }
-  .about { flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px; }
+  .about { flex: 1 1 100%; display: flex; flex-direction: column; gap: 14px; }
+  .about-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 40px; }
+  .about-cols > div { display: flex; flex-direction: column; gap: 14px; }
+  @media (max-width: 760px) { .about-cols { grid-template-columns: 1fr; } }
   .about p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--body); }
   .about h3 { margin: 10px 0 -4px; font-size: 12px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent-text); }
-  .exp { flex: 1 1 280px; display: flex; flex-direction: column; gap: 18px; }
-  .timeline { list-style: none; margin: 0 0 0 4px; padding: 0; border-left: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 22px; }
-  .timeline li { position: relative; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
-  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--dot-muted); }
-  .timeline li.current::before { background: var(--ink); }
-  .role-title { font-size: 15px; font-weight: 500; }
-  .where { font-size: 13px; color: var(--muted); }
 </style>
