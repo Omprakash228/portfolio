@@ -144,3 +144,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   html { scroll-behavior: auto; }
   .mat::after { transition: none; }
 }
+
+pre {
+  tab-size: 2;
+}
